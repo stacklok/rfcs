@@ -9,6 +9,7 @@ should help you get started.
 
 - [Code of conduct](#code-of-conduct)
 - [Reporting security vulnerabilities](#reporting-security-vulnerabilities)
+- [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin-dco)
 - [How to contribute](#how-to-contribute)
   - [Using Discord Threads](#using-github-issues-and-discussions)
   - [Not sure how to start contributing?](#not-sure-how-to-start-contributing)
@@ -32,6 +33,46 @@ please DO NOT disclose it publicly until we've had a chance to fix it. Please
 don't report security vulnerabilities using GitHub issues; instead, please
 follow this
 [process](https://github.com/stacklok/toolhive/blob/main/SECURITY.MD).
+
+## Developer Certificate of Origin (DCO)
+
+All commits must include a `Signed-off-by` trailer certifying that you agree to
+the [Developer Certificate of Origin (DCO) 1.1](https://developercertificate.org/)
+and have the right to submit the code under this project's open source license.
+
+### Signing off commits
+
+Add the `-s` (or `--signoff`) flag when committing:
+
+```sh
+git commit -s -m "feat: add example"
+```
+
+Git appends a trailer using your configured `user.name` and `user.email`:
+
+```text
+Signed-off-by: Jane Doe <jane@example.org>
+```
+
+GitHub private `users.noreply.github.com` addresses are accepted as long as the
+name and email in `Signed-off-by` match the commit author or committer. Commits
+made through the GitHub web UI are signed off automatically.
+
+### Fixing commits that failed the DCO check
+
+If you forgot `-s` on your most recent commit:
+
+```sh
+git commit --amend --no-edit --signoff
+git push --force-with-lease
+```
+
+If multiple commits on your branch are missing a sign-off:
+
+```sh
+git rebase --signoff origin/main
+git push --force-with-lease
+```
 
 ## How to contribute
 
@@ -72,9 +113,9 @@ If you're new to the RFC process:
    - Fill in all required sections of the template
 
 3. **Submit a Pull Request**:
-   - All commits must include a Signed-off-by trailer at the end of each commit
-     message to indicate that the contributor agrees to the Developer Certificate
-     of Origin
+   - All commits must include a `Signed-off-by` trailer at the end of each commit
+     message to indicate that the contributor agrees to the
+     [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin-dco)
    - Ensure the PR title clearly describes the RFC (e.g., "RFC: Add token exchange middleware")
    - Link to any related GitHub Discussions or issues in other repositories
 
